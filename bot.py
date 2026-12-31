@@ -361,7 +361,7 @@ def main() -> int:
     # Revision 1: Added diagnostic check of environment variables
     print(f"Debug: API_URL={base_url}, symbols count={len(symbols)}")
 
-    # Revision 2: Improved error handling for price fetching
+    # Revision 2: Improved error handling for price fetching (v2)
     try:
         run_step(state)
     except Exception as exc:
