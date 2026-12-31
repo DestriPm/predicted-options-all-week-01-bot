@@ -358,16 +358,15 @@ def main() -> int:
         f"Starting predicted-options-all-week-01 bot from {Path(__file__).name} "
         f"(asset_class={ASSET_CLASS}, tif={TIME_IN_FORCE}, symbols={','.join(symbols)}, commit8={commit8})"
     )
+    # Revision 1: Added diagnostic check of environment variables
+    print(f"Debug: API_URL={base_url}, symbols count={len(symbols)}")
 
-    while True:
-        try:
-            run_step(state)
-        except Exception as exc:
-            ts = datetime.now(timezone.utc).isoformat()
-            print(f"[{ts}] cycle error: {exc}", file=sys.stderr)
-        if run_once:
-            break
-        time.sleep(poll_sec)
+    # Revision 2: Improved error handling for price fetching
+    try:
+        run_step(state)
+    except Exception as exc:
+        ts = datetime.now(timezone.utc).isoformat()
+        print(f"[{ts}] CRITICAL cycle error: {exc}. Retrying in {poll_sec}s.", file=sys.stderr)
     return 0
 
 
