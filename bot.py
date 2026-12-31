@@ -361,6 +361,8 @@ def main() -> int:
     # Revision 3: Added diagnostic check of environment variables
     print(f"Debug: API_URL={base_url}, symbols count={len(symbols)}")
     print(f"Debug: poll_interval={poll_sec}")
+    # Revision 4: Added more details
+    print(f"Debug: max_pos_frac={max_pos_frac}")
 
     # Revision 2: Improved error handling for price fetching (v3)
     try:
