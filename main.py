@@ -22,7 +22,7 @@ def main() -> int:
     try:
         shutil.copyfile(src, dst)
     except OSError as exc:
-        print(f"PREDICTED.json could not be copied from {bot_dir}: {exc}", file=sys.stderr)
+        print(f"DEBUG: PREDICTED.json copy status from {bot_dir} to {dst}")
         return 1
     return 0
 
